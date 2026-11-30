@@ -1,5 +1,4 @@
 # PRD · biencomun
-
 > Documento de requisitos del producto (Product Requirements Document).
 > Complétalo en el Sprint 0 (historia H0.3) y pide la aprobación del profesor en un Issue.
 > Cada requisito funcional (RF) se convierte en un Issue con la plantilla "Historia de usuario".
@@ -36,4 +35,4 @@ El deterioro de la infraestructura urbana (baches, alumbrado público dañado, a
 | Gestión de reportes | `src/reportes/` | Creación de incidencias geolocalizadas, listado público y consulta de detalle. |
 | Carga de fotografías | `src/uploads/` | Recepción, validación de formato/tamaño y almacenamiento de fotos de evidencia. |
 | Cola de moderación | `src/moderacion/` | Bandeja de revisión para aprobar, rechazar o resolver reportes pendientes. |
-| Vistas e interfaz web | `src/public/` | Mapa interactivo, formulario de reporte y panel web de moderación. |
+| Vistas e interfaz web | `src/public/` | Mapa interactivo, formulario de reporte y panel web de moderación. |s

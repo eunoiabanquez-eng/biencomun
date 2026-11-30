@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; form-action 'self'; base-uri 'self'">
+    <meta name="description" content="Reporta un problema de tu barrio sin crear cuenta.">
+    <meta name="theme-color" content="#fff7f9">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='9' fill='%23f1b8cb'/%3E%3Ccircle cx='20' cy='16' r='9' fill='%239d3a5b' fill-opacity='.7'/%3E%3C/svg%3E">
+    <title>Reportar un problema · biencomun</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" defer></script>
+</head>
+
+<body>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <header class="top">
+        <div>
+            <a class="marca" href="index.html">
+                <svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="Logo de biencomun">
+                    <circle cx="13" cy="17" r="10" fill="#f1b8cb" />
+                    <circle cx="21" cy="17" r="10" fill="#9d3a5b" fill-opacity=".72" />
+                </svg>
+                biencomun
+            </a>
+            <nav aria-label="Principal">
+                <a href="index.html">Reportes</a>
+                <a class="cta" href="nuevo.html" aria-current="page">Reportar un problema</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <div class="estrecho">
+            <h1>Reportar un problema</h1>
+            <p class="sub">No necesitas cuenta. El correo es opcional y solo lo usamos para avisarte cuando haya
+                novedades.</p>
+
+            <form id="form-reporte" class="panel" action="reporte.html" method="get">
+                <label for="cat">Tipo de problema</label>
+                <select id="cat" name="cat" required>
+                    <option value="">Elige una opción</option>
+                    <option>Pavimento</option>
+                    <option>Alumbrado</option>
+                    <option>Aseo</option>
+                    <option>Estacionamiento</option>
+                    <option>Otro</option>
+                </select>
+
+                <label for="dir">Dónde está</label>
+                <input id="dir" name="dir" autocomplete="street-address" required>
+                <p class="ayuda">Dirección o referencia, por ejemplo "esquina del colegio".</p>
+
+                <label for="tit">Título</label>
+                <input id="tit" name="tit" maxlength="80" required>
+
+                <label for="des">Descripción</label>
+                <textarea id="des" name="des" required></textarea>
+
+                <label for="fot">Foto (opcional)</label>
+                <input id="fot" name="fot" type="file" accept="image/*">
+                <div id="vista" class="ayuda" aria-live="polite"></div>
+
+                <label for="mail">Correo (opcional)</label>
+                <input id="mail" name="mail" type="email" autocomplete="email">
+
+                <button class="btn" type="submit">Enviar reporte</button>
+            </form>
+
+            <section id="listo" class="panel" tabindex="-1" hidden>
+                <h2 class="sin-margen">Recibimos tu reporte</h2>
+                <p>Tu número de referencia es <output></output>. Guárdalo para consultar el estado.</p>
+                <a class="btn" href="index.html">Ver todos los reportes</a>
+            </section>
+        </div>
+    </main>
+
+    <footer>biencomun · Proyecto académico. No usa cuentas ni cookies.</footer>
+</body>
+
+</html>

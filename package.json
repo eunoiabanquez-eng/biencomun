@@ -1,7 +1,7 @@
 {
   "name": "biencomun",
   "version": "0.1.0",
-  "description": "Proyecto de Lenguaje de Programación · cambia este texto por la descripción de tu producto",
+  "description": "Plataforma web de reporte ciudadano geolocalizado con evidencia fotográfica y cola de moderación",
   "private": true,
   "type": "module",
   "engines": {
