@@ -15,12 +15,30 @@ export const ModerationActionInput = z.object({
 
 export type ModerationActionInput = z.infer<typeof ModerationActionInput>;
 
+export const ModerationFilterQuery = z.object({
+    reportId: z.coerce.number().int().positive().optional(),
+    moderatorId: z.coerce.number().int().positive().optional(),
+    newStatus: z.enum(MODERATION_DECISIONS).optional(),
+});
+
+export type ModerationFilterQuery = z.infer<typeof ModerationFilterQuery>;
+
 export type ModerationRecord = {
-    id: number;
-    reportId: number;
-    moderatorId: number;
-    previousStatus: ReportStatus;
-    newStatus: ReportStatus;
-    notes: string;
-    reviewedAt: string;
+    readonly id: number;
+    readonly reportId: number;
+    readonly moderatorId: number;
+    readonly previousStatus: ReportStatus;
+    readonly newStatus: ReportStatus;
+    readonly notes: string;
+    readonly reviewedAt: string;
+};
+
+export type ModerationQueueItem = {
+    readonly reportId: number;
+    readonly title: string;
+    readonly address: string;
+    readonly categoryName: string;
+    readonly citizenName: string;
+    readonly status: ReportStatus;
+    readonly createdAt: string;
 };
