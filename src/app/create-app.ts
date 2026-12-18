@@ -1,14 +1,22 @@
-// Arma la aplicación Express: conecta las rutas de cada funcionalidad del producto.
+// Arma la aplicación Express: conecta las rutas de cada funcionalidad de biencomun.
 // Recibe sus dependencias (el pool de la base de datos) en lugar de crearlas: así las
 // pruebas de integración pueden pasar la base de pruebas.
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import express, { type ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
+import { createCategoryRepository } from '../categories/category.repository.ts';
+import { createCategoryRouter } from '../categories/category.routes.ts';
+import { createEvidenceRepository } from '../evidences/evidence.repository.ts';
+import { createEvidenceRouter } from '../evidences/evidence.routes.ts';
+import { createModerationRepository } from '../moderation/moderation.repository.ts';
+import { createModerationRouter } from '../moderation/moderation.routes.ts';
+import { createReportRepository } from '../reports/report.repository.ts';
+import { createReportRouter } from '../reports/report.routes.ts';
 import type { Pool } from '../shared/db.ts';
 import { logger } from '../shared/logger.ts';
-import { createTaskRepository } from '../tasks/task.repository.ts';
-import { createTaskRouter } from '../tasks/task.routes.ts';
+import { createUserRepository } from '../users/user.repository.ts';
+import { createUserRouter } from '../users/user.routes.ts';
 
 const webDist = path.resolve(import.meta.dirname, '../../dist/web');
 
@@ -36,8 +44,12 @@ export function createApp({ pool }: { pool: Pool }) {
     res.json({ status: 'ok' });
   });
 
-  // Una línea por funcionalidad. Cuando agregues src/sales, aquí va /api/sales.
-  app.use('/api/tasks', createTaskRouter(createTaskRepository(pool)));
+  // Una línea por funcionalidad de biencomun (Screaming Architecture).
+  app.use('/api/reports', createReportRouter(createReportRepository(pool)));
+  app.use('/api/users', createUserRouter(createUserRepository(pool)));
+  app.use('/api/categories', createCategoryRouter(createCategoryRepository(pool)));
+  app.use('/api/evidences', createEvidenceRouter(createEvidenceRepository(pool)));
+  app.use('/api/moderation', createModerationRouter(createModerationRepository(pool)));
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Ruta no encontrada' });
