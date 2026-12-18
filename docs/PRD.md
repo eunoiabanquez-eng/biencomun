@@ -6,9 +6,9 @@
 | Campo | Valor |
 | :--- | :--- |
 | Alumno | Rosa Victoria Barrera Banquez |
-| Proyecto n.º | Por asignar |
+| Proyecto n.º | 31
 | Sitio de referencia | FixMyStreet |
-| Compañero revisor | Por asignar |
+| Compañero revisor | Mariangely06 |
 | URL desplegada | (se completa en el Sprint 5) |
 
 ## 1. Problema
